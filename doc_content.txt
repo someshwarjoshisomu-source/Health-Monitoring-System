@@ -1,0 +1,336 @@
+BUSINESS REQUIREMENTS DOCUMENT (BRD)
+🏷️ Project Title
+Intelligent Health Monitoring and Risk Prediction System
+1️⃣ Executive Summary
+The Intelligent Health Monitoring and Risk Prediction System is a digital healthcare solution designed to continuously track user health data and proactively identify potential health risks using machine learning. The system aims to shift healthcare from reactive treatment to preventive care by providing real-time monitoring, predictive insights, and timely alerts.
+2️⃣ Business Objectives
+Enable early detection of health risks
+Reduce missed medications and poor health adherence
+Provide continuous health monitoring
+Improve quality of life for users and elderly patients
+Support caregivers with real-time alerts
+3️⃣ Problem Statement (Business Perspective)
+Current healthcare solutions:
+Focus only on tracking data, not predicting risks
+Lack integration across health metrics
+Do not provide actionable insights or early warnings
+Fail to support caregiver involvement effectively
+👉 This leads to:
+Late diagnosis
+Increased healthcare costs
+Preventable complications
+4️⃣ Business Scope
+✅ In Scope:
+Health data collection (manual + wearable-ready)
+Risk prediction using ML
+Alerts & notifications
+User dashboard
+Caregiver monitoring
+❌ Out of Scope:
+Direct medical diagnosis
+Integration with hospital EMR systems (initial phase)
+Regulatory certification (MVP stage)
+5️⃣ Stakeholders
+6️⃣ Business Requirements
+BR1: Health Monitoring
+System must allow continuous tracking of health metrics.
+BR2: Risk Prediction
+System must predict potential health risks based on data trends.
+BR3: Alert System
+System must notify users and caregivers in case of anomalies.
+BR4: Data Visualization
+System must provide easy-to-understand dashboards.
+BR5: Accessibility
+System must be usable across web/mobile platforms.
+7️⃣ Success Criteria
+Increase in user engagement (daily usage)
+Reduction in missed medications
+Accurate prediction of risk trends
+Positive user feedback
+8️⃣ Business Constraints
+Limited development resources (single developer)
+Limited access to real-world datasets
+No direct medical validation (initial phase)
+9️⃣ Assumptions
+Users will regularly input data
+ML models will improve over time
+System used for assistance, not diagnosis
+🔟 Risks (Business Level)
+Incorrect predictions affecting trust
+Low user engagement
+Data privacy concerns
+🏁 BRD SUMMARY
+This system aims to deliver preventive, AI-driven healthcare monitoring, improving early detection and reducing health risks through intelligent analysis.
+PRODUCT REQUIREMENTS DOCUMENT (PRD)
+🏷️ Product Title
+Intelligent Health Monitoring and Risk Prediction System
+1️⃣ Product Overview
+The system is a web-based health platform that continuously collects user health data and uses AI/ML to predict potential health risks, enabling proactive intervention through alerts and insights.
+2️⃣ Product Vision
+To create a smart, preventive healthcare assistant that transforms raw health data into actionable insights and early warnings.
+3️⃣ Target Users
+👨‍🎓 Students
+Poor lifestyle habits
+Need insights & reminders
+👨‍💼 Working Professionals
+Stress, sedentary lifestyle
+Need risk prediction
+👴 Elderly Users
+Chronic conditions
+Need monitoring + alerts
+👨‍👩‍👧 Caregivers
+Monitor dependents remotely
+4️⃣ User Personas (Short)
+Persona 1: Rahul (Student)
+Needs habit tracking + alerts
+Persona 2: Priya (Professional)
+Needs predictive insights
+Persona 3: Mr. Sharma (Elderly)
+Needs safety + caregiver alerts
+5️⃣ Core Features
+🔥 MVP Features (Must Build)
+1. Health Data Monitoring
+Input:
+Heart rate, sleep, activity
+Manual entries (BP, symptoms)
+2. Risk Prediction (ML Core)
+Output:
+Low / Medium / High risk
+Based on trends
+3. Alerts & Notifications
+High risk alerts
+Missed activity alerts
+SOS emergency
+4. Health Dashboard
+Charts (activity, sleep, HR)
+Risk score display
+5. Authentication System
+Login / Signup
+Secure access
+🌟 Future Features
+AI recommendations
+Wearable integration
+Doctor connectivity
+Voice assistant
+6️⃣ User Flows
+📌 Flow 1: Data → Prediction
+User enters data
+System stores data
+ML processes data
+Risk score generated
+Display on dashboard
+📌 Flow 2: Alert Flow
+System detects anomaly
+Trigger alert
+Notify user/caregiver
+📌 Flow 3: SOS
+User presses SOS
+Alert sent immediately
+7️⃣ Feature Prioritization
+8️⃣ Success Metrics (KPIs)
+Daily Active Users (DAU)
+Prediction Accuracy (%)
+Alert Response Rate
+Retention Rate
+9️⃣ Product Requirements (Key)
+PR1: System must allow user data input
+PR2: System must store historical data
+PR3: System must predict risk levels
+PR4: System must notify users on anomalies
+PR5: System must display insights via dashboard
+🔟 Constraints
+Single developer
+Limited ML dataset
+MVP-first approach
+🏁 PRD SUMMARY
+The product focuses on delivering predictive, AI-driven health insights with real-time monitoring and alerts, bridging the gap between passive tracking and proactive healthcare.
+SOFTWARE REQUIREMENTS SPECIFICATION (SRS)
+🏷️ Project Title
+Intelligent Health Monitoring and Risk Prediction System
+1️⃣ INTRODUCTION
+1.1 Purpose
+This document provides a detailed description of the system’s functional and non-functional requirements. It is intended for developers, designers, and stakeholders to guide implementation.
+1.2 Scope
+The system will:
+Collect health data (manual + wearable-ready)
+Process and store health records
+Predict health risks using ML
+Generate alerts for anomalies
+Provide dashboards for visualization
+Support caregiver monitoring
+1.3 Definitions
+2️⃣ OVERALL SYSTEM DESCRIPTION
+2.1 System Architecture Overview
+System follows a 3-tier architecture:
+Frontend (React)
+↓
+Backend (Node.js / Express)
+↓
+ML Service (Python)
+↓
+Database (MongoDB)
+2.2 User Classes
+2.3 Operating Environment
+Web: Chrome, Edge
+Backend: Node.js (Cloud)
+ML: Python (Flask/FastAPI)
+Database: MongoDB Atlas
+Hosting: Vercel / Render / AWS
+3️⃣ FUNCTIONAL REQUIREMENTS
+🔹 FR1: User Authentication
+Input: Email, password
+Process: Validate credentials
+Output: JWT token
+Validations:
+Email format
+Password length
+🔹 FR2: Health Data Input
+Input:
+Heart rate
+Sleep
+Activity
+Optional symptoms
+Process:
+Validate ranges
+Store in DB
+Output: Success message
+🔹 FR3: Data Storage
+Store time-stamped health records
+Maintain user history
+🔹 FR4: Risk Prediction
+Input: Health data
+Process: ML model analysis
+Output: Risk level (Low/Medium/High)
+🔹 FR5: Alerts System
+Triggers:
+High risk
+Missed activity
+Output:
+Notification to user
+Notification to caregiver
+🔹 FR6: Dashboard
+Displays:
+Health trends
+Risk score
+Alerts
+🔹 FR7: SOS Emergency
+Input: User clicks SOS
+Output: Immediate alert to caregiver
+🔹 FR8: Caregiver Monitoring
+View user data
+Receive alerts
+4️⃣ EXTERNAL INTERFACE REQUIREMENTS
+4.1 APIs
+Internal APIs
+POST /auth/login
+POST /health-data
+GET /health-data
+POST /predict
+GET /alerts
+POST /sos
+4.2 UI/UX Interface
+Responsive design
+Dashboard with charts
+Color-coded risk levels:
+Green → Low
+Yellow → Medium
+Red → High
+4.3 Database Interface
+CRUD operations:
+Users
+Health Data
+Predictions
+Alerts
+5️⃣ NON-FUNCTIONAL REQUIREMENTS
+🔐 Security
+JWT authentication
+HTTPS encryption
+Role-based access
+⚡ Performance
+API response < 2 seconds
+Real-time alerts < 5 seconds
+📈 Scalability
+Support 10K+ users
+Modular backend
+🛡️ Reliability
+99% uptime
+Backup & recovery
+🔒 Privacy
+Encrypted data storage
+No unauthorized access
+6️⃣ DATA REQUIREMENTS
+6.1 Data Models
+User
+userId, name, email, role
+Health Record
+userId, heartRate, sleep, activity, timestamp
+Prediction
+userId, riskLevel, confidence, timestamp
+6.2 Storage Strategy
+MongoDB (NoSQL)
+Indexing:
+userId
+timestamp
+7️⃣ SYSTEM CONSTRAINTS
+Single developer
+Limited dataset
+No real-time wearable integration initially
+Budget constraints
+8️⃣ ASSUMPTIONS & DEPENDENCIES
+Assumptions
+Users input data regularly
+ML model improves over time
+Dependencies
+Internet connectivity
+External APIs (future wearables)
+9️⃣ USE CASES (TEXTUAL)
+UC1: Enter Health Data
+User enters data
+System validates
+Data stored
+UC2: Predict Risk
+System fetches data
+ML processes data
+Risk returned
+UC3: Alert Generation
+Risk detected
+Alert triggered
+Notification sent
+🔟 SEQUENCE (TEXTUAL)
+Scenario: Prediction Flow
+User → Backend: Enter data
+Backend → DB: Store data
+Backend → ML: Send data
+ML → Backend: Risk result
+Backend → User: Display result
+🏁 SRS SUMMARY
+This system defines a scalable, secure, and modular health monitoring platform that integrates real-time data processing with ML-based risk prediction and alert mechanisms.
+
+--- Table 1 ---
+Stakeholder | Role
+Users | Track personal health
+Caregivers | Monitor dependents
+Developers | Build system
+Admins | Manage system
+Healthcare professionals (future) | Use insights
+
+--- Table 2 ---
+Feature | Priority
+Health Data Input | High
+Risk Prediction | High
+Alerts | High
+Dashboard | High
+Caregiver Support | Medium
+AI Recommendations | Low
+
+--- Table 3 ---
+Term | Meaning
+ML | Machine Learning
+Risk Score | Health risk level (Low/Medium/High)
+Wearables | Devices like smartwatches
+
+--- Table 4 ---
+User | Description
+User | Tracks personal health
+Caretaker | Monitors another user
+Admin | Manages system

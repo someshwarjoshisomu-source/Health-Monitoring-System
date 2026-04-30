@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+pydantic
+scikit-learn
+numpy
+pandas
+joblib
+pytest
+httpx
